@@ -56,9 +56,9 @@
         };
 
         const BENCH_ROLES = {
-          spotter: { types: [5, 6, 1], name: "The Spotter", desc: "Feeds intel" },
-          mentor: { types: [2, 9, 4], name: "The Mentor", desc: "Advice" },
-          hype: { types: [7, 3, 8], name: "The Hype Crew", desc: "Energy" }
+          spotter: { types: [5, 6, 1], name: "The Spotter", role: "Studies opponent in real time, feeds intel to coaches" },
+          mentor: { types: [2, 9, 4], name: "The Mentor", role: "Walks alongside an active starter, gives advice between drives" },
+          hype: { types: [7, 3, 8], name: "The Hype Crew Lead", role: "Owns sideline energy, runs the hype before key plays" }
         };
 
 
@@ -2863,22 +2863,112 @@
           return { icon: "💔", label: "DISENGAGED", color: "text-red-600", bg: "bg-red-600" };
         };
 
+        const POSITION_PROFILES = {
+          "2": { title: "THE ANCHORS (Offensive Line)", role: "Hold the line. Protect the QB. Open running lanes. Discipline without spotlight.", demands: "Precision. Repetition. Trust the system. No glory.", perma: "Achievement (through quiet excellence) + Engagement (through structure)." },
+          "3": { title: "THE GENERALS (Backfield: QB / RB)", role: "Call the play. Read the defense. Perform under the spotlight. Decide on the run.", demands: "Command presence. Quick decisions. Owning outcomes — wins and losses.", perma: "Achievement + Meaning (through leadership)." },
+          "4": { title: "THE STARS (Skill Positions: WR / TE / Slot)", role: "Creative routes. Highlight catches. Individual brilliance. Make the impossible look choreographed.", demands: "Flair. Originality. Confidence in space. The ability to finish.", perma: "Positive Emotions + Achievement (through expression)." },
+          "5": { title: "THE HUNTERS (Defense: LB / S / CB)", role: "Read the play before it happens. Anticipate. Patrol space. Strike when the moment comes.", demands: "Pattern recognition. Vigilance. Patience. Aggression timed precisely.", perma: "Engagement (flow state) + Meaning (protect the team)." }
+        };
+
         const PLAYER_PROFILES = {
-          1: { fullName: "Rania Hassan", subtitle: "38 · Center / Right Guard", scenes: [{ title: "Scene 1", text: "Walks through offensive line drills in her head. Obsesses over a missed pull." }], teammates: ["She holds herself to a standard nobody asked her to hold."], secret: "“Good enough” is not a thing. It never was." },
-          2: { fullName: "Omar Farouk", subtitle: "42 · Slot Receiver / Possession Specialist", scenes: [{ title: "Scene 1", text: "Stops at every locker before games. He gives before you ask." }], teammates: ["When Omar goes quiet, something is wrong."], secret: "I need something too. I just don’t know how to ask for it." },
-          3: { fullName: "Sara Mansour", subtitle: "35 · Quarterback · Team Captain", scenes: [{ title: "Scene 1", text: "Reads what each room needs and becomes it." }], teammates: ["She doesn’t lie. She just shows you the version of herself most likely to win."], secret: "I’m afraid that without the wins, I’m not sure what’s left." },
-          4: { fullName: "Tarek Samir", subtitle: "33 · Wide Receiver / Trick-Play Specialist", scenes: [{ title: "Scene 1", text: "Runs the route tree differently, perfectly original." }], teammates: ["Criticism lands like rejection. Time it carefully."], secret: "I’m afraid there’s something fundamentally incomplete about me." },
-          5: { fullName: "Layla Aziz", subtitle: "40 · Strong Safety / Defensive Captain", scenes: [{ title: "Scene 1", text: "Sends a 14-page defensive read after three days of silence." }], teammates: ["Her silence can mean deep thinking or complete withdrawal."], secret: "I’m not holding back. I’m managing energy." },
-          6: { fullName: "Khaled Nabil", subtitle: "45 · Linebacker / Defensive Signal-Caller", scenes: [{ title: "Scene 1", text: "Walks through twelve scenarios in which the front gets gashed." }], teammates: ["Beneath the skepticism is someone who just needs to know we’re safe."], secret: "I’m paying attention to what everyone else ignores." },
-          7: { fullName: "Dina Khalil", subtitle: "31 · Wide Receiver / Deep Threat", scenes: [{ title: "Scene 1", text: "Pitches three trick plays during a clock-burn drive." }], teammates: ["She makes the impossible feel inevitable."], secret: "Staying in motion is how I stay ahead of something I haven’t looked at." },
-          8: { fullName: "Nour El-Din", subtitle: "44 · Running Back / Offensive Captain", scenes: [{ title: "Scene 1", text: "Challenges the scheme directly in front of the room." }], teammates: ["Push back on her ideas. She’ll respect you more for it."], secret: "I protect the people I choose. I just don’t announce it." },
-          9: { fullName: "Youssef Ramzy", subtitle: "37 · Center / Long Snapper", scenes: [{ title: "Scene 1", text: "Stepped between two starters. Both felt he agreed with them." }], teammates: ["Ask him what he actually thinks. His silence is not agreement."], secret: "I just can’t figure out if saying it is worth what it might break." }
+          1: { 
+            fullName: "Rania Hassan", subtitle: "38 · Center / Right Guard · Veteran", 
+            scenes: [
+              { title: "Scene 1 — The Walk-Through", text: "It’s 5:55 AM. Practice doesn’t start until 7:30. Rania is on the field already, walking through the offensive line drills in her head, step by step. The third-string lineman missed a pull on the previous day’s film — a small thing, almost invisible. Rania has watched the clip eleven times. She’s not angry. She’s working out, with quiet attention, why the pull went wrong and what cue would have fixed it. She’ll mention it later, gently, with the exact corrective drill ready.\n\nShe doesn’t tell anyone she came in early. She never does." },
+              { title: "Scene 2 — The Win She Won’t Celebrate", text: "The team just won. The locker room is loud — music, shouting, ice baths, somebody filming a celebration video. Rania is in the corner, untaping her ankles with the same methodical care she applies to everything. Her teammate sits down next to her and says, “That was a great game.” Rania nods. “It was. The third-and-six in the fourth — we got lucky on that snap. I want to walk through it tomorrow.” Her teammate laughs. Rania doesn’t. She’s not trying to dampen anything. She just notices the gap between won and won well, and the gap is real to her.\n\nLater, she sends the rookie linemen individual film clips with what each of them did right. She spent thirty minutes on the messages." },
+              { title: "Scene 3 — The Critique", text: "A young lineman blows an assignment in practice. Rania pulls him aside. She is calm. She is precise. She walks through the play, the read, the leverage — every detail. She also walks through the two things he did correctly in the same play, because she made herself add that piece years ago after a teammate told her she came across as nothing but criticism. The young lineman walks away clearer about the position than he’s ever been.\n\nRania, alone in the film room afterward, replays her own footwork from the same drill and notices that she hung half a beat late on the pull. She makes a note. She’ll fix it tomorrow." }
+            ], 
+            teammates: ["She’ll redo a snap fifteen times until her foot lands exactly right. Then she’ll do it three more.", "She holds herself to a standard nobody asked her to hold.", "Last to celebrate. First to find the one thing we missed."], 
+            secret: "“Good enough” is not a thing. It never was." 
+          },
+          2: { 
+            fullName: "Omar Farouk", subtitle: "42 · Slot Receiver / Possession Specialist", 
+            scenes: [
+              { title: "Scene 1 — The Pre-Game Loop", text: "Forty-five minutes before kickoff. Omar walks the locker room slowly. He stops at every locker. The QB is taping his wrist — Omar makes a small joke that lands exactly where it needs to. The rookie kicker is staring at his cleats — Omar sits next to him for ninety seconds and just talks about the wind on the practice field that morning. The veteran defensive end gets a pat on the shoulder and a single word that Omar somehow knew was the word he needed today.\n\nOmar’s own pre-game routine? He doesn’t really have one anymore. He used to. He’ll get to it." },
+              { title: "Scene 2 — The Catch That Doesn’t Make Highlights", text: "Third and seven. The QB is under pressure. Omar runs a sit-down route at exactly the spot he needs to be — not flashy, no separation theatrics, just there with his hands ready. He catches a ball that no one will replay on Sunday Night Football. The drive continues. Three plays later, the touchdown highlight will belong to someone else. Omar catches eight balls like this every game. He’s the team’s leading receiver in a category nobody tracks: keeping drives alive.\n\nIn the post-game interview, he is asked about the touchdown. He talks for two minutes about what the running back did. The journalist tries to redirect to him. He redirects back." },
+              { title: "Scene 3 — When the Giving Stops", text: "For two weeks now, Omar has been a half-step quieter. He still runs his routes. He still catches the third-down ball. But the pre-game locker-room loop has gotten shorter. The captain — who knows him better than most — finds him alone in the equipment room and says, simply, “You. Not the team. How are you?”\n\nOmar’s face does something unusual. He looks almost surprised by the question. Then he says, slowly: “I don’t know, actually. I think I’ve been running on empty for a little while.” It is the most honest thing he has said in months." }
+            ], 
+            teammates: ["He knows everyone’s birthday. Their kids’ names. When you’re off.", "He gives before you ever ask.", "When Omar goes quiet, something is wrong. Go check on him."], 
+            secret: "I need something too. I just don’t know how to ask for it." 
+          },
+          3: { 
+            fullName: "Sara Mansour", subtitle: "35 · Quarterback · Team Captain", 
+            scenes: [
+              { title: "Scene 1 — The Room She Walks Into", text: "There’s a version of Sara for every room. In the QB meeting, she’s all numbers — coverage breakdowns, leverage calls, hot reads. In the locker room with the offensive line, she becomes warmer, more physical, slapping shoulder pads. With the press, she’s polished, slightly self-deprecating, knows when to drop a quote that will headline well. It’s not manipulation. It’s fluency. She reads what each room needs and becomes it, the way some people breathe.\n\nWhat the new offensive coordinator notices, after a few months: Sara never asks for what she wants. She architects the conditions in which it becomes the obvious call." },
+              { title: "Scene 2 — The Stat Sheet", text: "Last game: 312 yards, 3 touchdowns, no interceptions. The first thing she said in the post-game film session was: “What would we need to do differently to throw for 400?”\n\nShe did not celebrate. She recalibrated.\n\nWhen the coordinator pressed her — Sara, can we just sit with this win for a moment? — she smiled and said “Of course” and then spent the next four minutes diagramming the third-quarter interception that wasn’t." },
+              { title: "Scene 3 — The Quiet Crack", text: "It’s late on a Friday after a rare early practice. Almost everyone has left. The third-string QB walks past the film room and sees Sara at the desk — not watching film, not on her phone, just sitting with her playbook closed in front of her. He sits down. Sara doesn’t immediately perform anything. She says, slowly: “Sometimes I can’t tell if I love the game or if I just love being the best at it. Are those the same thing?”\n\nShe doesn’t wait for an answer. By Monday she’s back — sharp, locked in, leading the install meeting. But for anyone watching, a door opened for a moment. Something that had nothing to do with the depth chart was briefly visible." }
+            ], 
+            teammates: ["She’ll smile through anything until it collapses.", "She doesn’t lie. She just shows you the version of herself most likely to win the room.", "Everyone admires her. Nobody’s totally sure they know her."], 
+            secret: "I’m afraid that without the wins, I’m not sure what’s left." 
+          },
+          4: { 
+            fullName: "Tarek Samir", subtitle: "33 · Wide Receiver / Trick-Play Specialist", 
+            scenes: [
+              { title: "Scene 1 — The Route Tree", text: "The route tree the team installed last off-season is, by every metric, a sound route tree. Tarek runs it cleanly. He also doesn’t quite run it — there’s something in his stem, in the way he sells the corner, that the route tree doesn’t quite account for. The defensive backs lose him in places they shouldn’t. The offensive coordinator tries to diagram what Tarek is doing, gets close, and then realizes he can’t fully describe it. “It’s just… how he runs it.”\n\nAnyone could run the route. Tarek is doing something only he could be doing." },
+              { title: "Scene 2 — The Critique", text: "The receivers coach reviews film and says, in front of the room, that one of Tarek’s signature moves looks “a little unconventional” and asks if he’d consider running it more “by the book.” Tarek receives this information the way others receive a verdict.\n\nHe doesn’t argue. He goes quiet, which is worse. The next day in practice, he runs the route exactly as the coach described — flawless, precise, completely sterile. The QB feels the difference immediately and looks confused. Later, given private space to push back, Tarek does — clearly, with film, with conviction. The original route survives. What he needed wasn’t to be agreed with. He needed the critique to be about the route, not about him." },
+              { title: "Scene 3 — The Gap He Can’t Close", text: "Tarek follows four wide receivers in the league whose tape he believes is better than his. He knows their names, their splits, their off-season trainers. He has never met any of them. In quiet moments, there is always someone else’s highlight reel sitting adjacent to his own — a gap he can feel but not quite measure. His tape is original. He knows this. He also can’t stop watching theirs.\n\nWhen a coach once said to him, with specificity, “You know what only you can do? You read leverage in a way I haven’t seen since I played” — something in him relaxed for two days. Like something braced for impact had been allowed to stand down." }
+            ], 
+            teammates: ["His locker is a museum. His mood is the weather of the room.", "Criticism lands like rejection. Time it carefully.", "He finds what’s missing in every concept. Then he applies the same lens to himself."], 
+            secret: "I’m afraid there’s something fundamentally incomplete about me. That I’m the one thing I can’t make original." 
+          },
+          5: { 
+            fullName: "Layla Aziz", subtitle: "40 · Strong Safety / Defensive Captain", 
+            scenes: [
+              { title: "Scene 1 — The Disappearance", text: "The defensive coordinator sends a Slack message asking Layla to weigh in on the new coverage scheme. Two days pass. The coordinator briefly wonders if something’s wrong. On the third day, a 14-page document appears in the shared drive. It reframes the coverage entirely. Three of the four schemes the staff was considering quietly become unnecessary. Two new ones emerge that nobody had considered.\n\nShe sends it without preamble. The body of the message: “Let me know if this is useful.”" },
+              { title: "Scene 2 — The Pre-Snap", text: "Third and four. The opposing QB walks to the line. Layla is at her safety depth. She is very still. To the casual viewer, she looks disengaged — almost relaxed. She is, in fact, processing pre-snap motion, formation strength, the QB’s hot-read tendencies on third-and-medium, and the running back’s protection rules at a depth the cameras can’t see.\n\nThe ball is snapped. Layla breaks before the throw. The pass lands in her hands. The broadcast call is “What a read!” The coordinator, watching from the box, says quietly to no one in particular: “That wasn’t a read. She knew.”" },
+              { title: "Scene 3 — The Energy Calculation", text: "Layla has a mental ledger she has never described to anyone. Every interaction has a cost: the press conference, the sponsor dinner, the team-building event, the casual locker-room conversation. Costs vary. A long open-ended chat with someone she doesn’t know well costs a great deal. A focused film session with a trusted coordinator costs almost nothing.\n\nShe is not unfriendly. She is deliberate. She gives you exactly what she has calculated she can give — and then she needs the film room, alone, with the lights down.\n\nWhen a previous coach pushed her to “be more visible” in team meetings without changing any of the structures that depleted her, she didn’t argue. She withdrew further. Nobody made the connection." }
+            ], 
+            teammates: ["She’ll go silent for three days, then send something that changes how we see the whole offense.", "Her silence can mean deep thinking or complete withdrawal. Learn to ask.", "She’s not cold. She just guards her energy like a limited resource. Because for her, it is."], 
+            secret: "Showing up in the ways you keep asking me to show up costs more than you realize. I’m not holding back. I’m managing." 
+          },
+          6: { 
+            fullName: "Khaled Nabil", subtitle: "45 · Linebacker / Defensive Signal-Caller", 
+            scenes: [
+              { title: "Scene 1 — The Twelve Ways", text: "The coordinator presents the new defensive front to the room. It’s well-researched. The numbers make sense. The scheme heads begin to nod. Khaled raises his hand. He proceeds, calmly, to walk through twelve scenarios in which the front gets gashed by the run game. He’s not trying to kill the scheme. He’s been running these scenarios in his head since the install dropped three nights ago — because imagining failure, for him, is a form of prevention.\n\nThe room gets slightly defensive. The head coach, who has worked with Khaled for seven years, says simply: “Add his top three to the contingency package.”\n\nThe defense holds the opponent to 78 rushing yards. Three of the calls in the contingency package come up." },
+              { title: "Scene 2 — Earning It", text: "A new defensive backs coach joins the staff. She is sharp, warm, clearly competent. Most of the defense welcomes her immediately. Khaled is cordial. Professional. Helpful. But something is being withheld.\n\nThree months in, she handles a difficult situation with transparency — she takes responsibility for a missed call publicly even though it cost her with the head coach. Khaled notices. Something shifts. Over the next weeks, he becomes one of her quietest, most reliable advocates — in the moments where it matters.\n\nHe never explained what changed. He didn’t need to. Consistency was the answer." },
+              { title: "Scene 3 — Under the Skepticism", text: "The team is rattled before a big road game. Players are pacing the hotel, speculating, filling the silence with worst-case stories. Khaled, on paper, is the player most likely to amplify the dread. Instead, he does something unexpected: he calls an unofficial defensive-back huddle in his hotel room. He shares the three things he thinks are genuinely uncertain about the opponent. He shares the five things he’s confirmed are stable. He says: “I’m not going to tell you not to worry. But here’s what we actually know versus what we’re imagining.”\n\nThe room is noticeably calmer after. He is not comfortable doing this. He’s just decided that his discomfort is less important than their steadiness." }
+            ], 
+            teammates: ["He’s already thought of the twelve ways this goes wrong. Good.", "He doesn’t trust easily. But once he does — completely.", "Beneath the skepticism is someone who just needs to know we’re safe."], 
+            secret: "I’m not pessimistic. I’m paying attention to what everyone else has decided to ignore." 
+          },
+          7: { 
+            fullName: "Dina Khalil", subtitle: "31 · Wide Receiver / Deep Threat / Punt Returner", 
+            scenes: [
+              { title: "Scene 1 — The Seventeen Concepts", text: "In the receivers’ meeting, the coordinator outlines this week’s three concepts. Dina is mid-sentence about concept two when she says, “— wait, what if we ran that with the X out of the slot, and—” and the meeting goes in a direction nobody predicted. Her teammates have learned to write down her detours, because three out of seven of them turn out to be genuinely brilliant. The coordinator has also learned that if he doesn’t gently redirect, Dina will be three concepts ahead by the time anyone has installed the first one.\n\nShe is not scattered. She is processing fast. The challenge is the landing." },
+              { title: "Scene 2 — The Uncomfortable Drive", text: "The team is up by three with five minutes left. The plan: hand off, run clock, force the punt. This is the right play. Dina is running her quiet routes on the sideline of the formation. She is, technically, doing her job. But anyone watching her body language can see she has already mentally moved on to the next game’s deep concepts. The last 5 minutes of a clock-burn drive have a particular texture she finds difficult to name: slower, more repetitive, and the energy of building has fully dissipated.\n\nThe coordinator catches her after the win and says, gently: “Same intensity through the four-minute drill. Always.” She nods. She knows. She means it." },
+              { title: "Scene 3 — The Reframe", text: "A starter goes down in the first half of a critical road game. The play sheet has to be rewritten in real time. Most of the receiver room is anxious. Dina’s energy goes up. She reframes the lost starter as a creative constraint. She generates four new route combinations in seven minutes. The unit, expecting her to spiral, is briefly disoriented by her optimism.\n\nLater, in the post-game shower, a teammate asks how she stayed so positive. Dina pauses — a rare pause — and says: “I think… sometimes I make things sound better than they are because the alternative feels unbearable.” She says it lightly. Then immediately asks where everyone’s going for food." }
+            ], 
+            teammates: ["She makes the impossible feel inevitable. That’s the gift and the problem.", "Don’t confuse her optimism for dishonesty. She genuinely doesn’t see what she’s avoiding.", "Her enthusiasm is real. Her relationship with endings is complicated."], 
+            secret: "Staying in motion is how I stay ahead of something I haven’t fully looked at." 
+          },
+          8: { 
+            fullName: "Nour El-Din", subtitle: "44 · Running Back / Offensive Captain", 
+            scenes: [
+              { title: "Scene 1 — The Shift in the Room", text: "A meeting has been going in circles for forty minutes. The coordinator is presenting four options for the goal-line package. Nour walks in late from training-room treatment, sits down, listens for three minutes, and says: “Stop. We have two real options. Everything else is wishful thinking. Let’s pick.”\n\nThe room — which has been carefully avoiding the actual decision — goes briefly silent. Then it moves forward. Some people are relieved. Some are slightly rattled. She has made the implicit explicit. Not everyone is ready for that.\n\nShe is aware this happens. She considers it a feature." },
+              { title: "Scene 2 — The Test", text: "A new offensive line coach joins and, in his first week, defers to Nour on every short-yardage decision. He agrees with her opinions quickly, avoids pushback, smooths every edge. She finds this deeply unsatisfying in a way she can’t initially articulate.\n\nBy week three, she realizes: she doesn’t trust him. Not because he’s wrong — because she can’t find him. There is no friction to press against, no actual position to locate. She needs to know what someone is made of. The only way she knows how to find out is to push.\n\nIn week four, she challenges his blocking scheme directly in front of the room. He pushes back. Clearly. With film. With his own conviction. She gives him a short nod and says: “Good. Let’s run it.” She trusts him from that meeting forward. She never explains why." },
+              { title: "Scene 3 — The Protection Nobody Sees", text: "A young running back is being quietly squeezed in the rotation — getting carries pulled in the second half, his ideas ignored in the meeting room. Nour notices. She says nothing directly to the young back. What she does instead is begin redirecting credit and reps in real time, in those rooms, with specificity. “That’s Marcus’s read. Let’s run his version.”\n\nShe doesn’t explain what she’s doing. The young back eventually realizes it’s been happening for weeks. He thanks her. Nour looks mildly uncomfortable with the gratitude and says: “You made the read. I just made sure the room knew it.”" }
+            ], 
+            teammates: ["Push back on her ideas. She’ll respect you more for it.", "Beneath the intensity is fierce protectiveness of the people she’s decided are hers.", "She thinks tough love is love. Not everyone reads it that way."], 
+            secret: "I protect the people I choose. I just don’t announce it. Announcing it isn’t what protection looks like." 
+          },
+          9: { 
+            fullName: "Youssef Ramzy", subtitle: "37 · Center / Long Snapper", 
+            scenes: [
+              { title: "Scene 1 — The Yes That Isn’t", text: "The team has come to understand a distinction that took a while to learn: Youssef said yes is not the same as Youssef agreed. The former means he heard you and didn’t want to disrupt the meeting. The latter requires a very specific set of conditions: a private conversation, a direct question, and enough space for him to locate his actual position without an audience.\n\nHe is not dishonest. He just experiences open-floor disagreement as a kind of dissolution. Something important in him goes quiet when the room is loud." },
+              { title: "Scene 2 — The Locker-Room Tension", text: "Two veteran defenders are in escalating conflict. Both have come to Youssef separately after practice. Both feel heard by him. Both have left the conversation slightly less alone than they came in. Neither conflict is resolved.\n\nYoussef has listened to both with genuine care. He has not taken a position. He has not facilitated a joint conversation. He has made each man feel less alone, which is real and valuable. But somewhere underneath his care is a need for the conflict to simply not exist — and he has, without quite deciding to, optimized for that outcome over resolution.\n\nHe knows this. He doesn’t love knowing it." },
+              { title: "Scene 3 — The Direct Question", text: "After the team meeting about the new playbook, the head coach pulls him aside and asks, privately: “What do you actually think about this offense? Not what’s manageable. What do you think?”\n\nYoussef is quiet for a moment — a longer pause than most people allow. Then he says: “I think we’re calling it a power offense and running it like a finesse offense. I think three guys on the line are going to disengage by Week 8 if the run-pass ratio doesn’t change. And I think nobody has asked them directly how it feels.”\n\nIt is specific. It is clear. It is exactly what the head coach needed to hear. The coach asks why he didn’t raise this in the team meeting. Youssef looks slightly surprised.\n\n“Nobody asked me directly,” he says." }
+            ], 
+            teammates: ["Everyone likes Youssef. That’s not as uncomplicated as it sounds.", "He sees every side so clearly that he sometimes forgets to choose one.", "Ask him what he actually thinks. His silence is not agreement."], 
+            secret: "I know what I think. I just can’t figure out if saying it is worth what it might break." 
+          }
         };
 
         function App() {
           const [players, setPlayers] = useState(INITIAL_PLAYERS);
           const [dragOverLoc, setDragOverLoc] = useState(null);
           const [activeProfileId, setActiveProfileId] = useState(null);
+          const [activePositionId, setActivePositionId] = useState(null);
+          const [activeBenchRoleId, setActiveBenchRoleId] = useState(null);
           const [week, setWeek] = useState(1);
           const [gameLog, setGameLog] = useState([]);
           
@@ -3115,8 +3205,11 @@
                   ${isDragOver ? 'bg-blue-500/20' : ''}
                 `}
               >
-                <div className="text-center mb-4 pointer-events-none">
-                  <div className="text-white font-black uppercase tracking-wider">{title}</div>
+                <div className="text-center mb-4 cursor-pointer hover:scale-105 transition-transform" onClick={() => setActivePositionId(colId)}>
+                  <div className="text-white font-black uppercase tracking-wider flex items-center justify-center gap-1">
+                    {title}
+                    <span className="text-blue-400 text-[10px] border border-blue-400 rounded-full w-4 h-4 inline-flex items-center justify-center bg-blue-900/30">i</span>
+                  </div>
                   <div className="text-green-200/60 text-xs">{subTitle}</div>
                 </div>
                 <div className="w-full flex-1 flex flex-col gap-2 relative pointer-events-none">
@@ -3148,7 +3241,13 @@
                   ${isDragOver ? 'border-blue-500 bg-slate-800/80' : 'border-slate-700'}
                 `}
               >
-                <div className="text-slate-300 font-bold text-xs lg:text-sm text-center mb-2 pointer-events-none">{roleData.name}</div>
+                <div 
+                  className="text-slate-300 font-bold text-xs lg:text-sm text-center mb-2 cursor-pointer hover:text-white hover:scale-105 transition-transform flex items-center justify-center gap-1 z-10"
+                  onClick={() => setActiveBenchRoleId(locId)}
+                >
+                  {roleData.name}
+                  <span className="text-blue-400 text-[10px] border border-blue-400 rounded-full w-4 h-4 inline-flex items-center justify-center bg-blue-900/30">i</span>
+                </div>
                 {slotPlayers.length > 0 ? (
                   <div className="pointer-events-auto">
                     <PlayerCard id={slotPlayers[0].id} />
@@ -3275,6 +3374,48 @@
                           </div>
                         </div>
                     )}
+                  </div>
+                </div>
+              )}
+
+              {activePositionId && POSITION_PROFILES[activePositionId] && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setActivePositionId(null)}>
+                  <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col" onClick={e => e.stopPropagation()}>
+                    <div className="bg-slate-900 border-b border-slate-800 p-6 flex justify-between items-start rounded-t-2xl">
+                      <h2 className="text-2xl font-black text-white uppercase tracking-wider">{POSITION_PROFILES[activePositionId].title}</h2>
+                      <button onClick={() => setActivePositionId(null)} className="text-slate-400 hover:text-white transition-colors bg-slate-800 hover:bg-slate-700 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+                    </div>
+                    <div className="p-6 space-y-6 text-slate-300">
+                      <div>
+                        <h3 className="text-indigo-400 font-bold mb-2 uppercase tracking-wider text-sm">Role</h3>
+                        <p className="leading-relaxed text-slate-200">{POSITION_PROFILES[activePositionId].role}</p>
+                      </div>
+                      <div>
+                        <h3 className="text-indigo-400 font-bold mb-2 uppercase tracking-wider text-sm">Demands</h3>
+                        <p className="leading-relaxed text-slate-200">{POSITION_PROFILES[activePositionId].demands}</p>
+                      </div>
+                      <div className="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <h3 className="text-blue-400 font-bold mb-2 uppercase tracking-wider text-sm">Most Active PERMA Dimension</h3>
+                        <p className="leading-relaxed text-slate-200">{POSITION_PROFILES[activePositionId].perma}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeBenchRoleId && BENCH_ROLES[activeBenchRoleId] && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setActiveBenchRoleId(null)}>
+                  <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col" onClick={e => e.stopPropagation()}>
+                    <div className="bg-slate-900 border-b border-slate-800 p-6 flex justify-between items-start rounded-t-2xl">
+                      <h2 className="text-2xl font-black text-white uppercase tracking-wider">{BENCH_ROLES[activeBenchRoleId].name}</h2>
+                      <button onClick={() => setActiveBenchRoleId(null)} className="text-slate-400 hover:text-white transition-colors bg-slate-800 hover:bg-slate-700 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+                    </div>
+                    <div className="p-6 space-y-6 text-slate-300">
+                      <div>
+                        <h3 className="text-indigo-400 font-bold mb-2 uppercase tracking-wider text-sm">Sideline Role</h3>
+                        <p className="leading-relaxed text-slate-200">{BENCH_ROLES[activeBenchRoleId].role}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
